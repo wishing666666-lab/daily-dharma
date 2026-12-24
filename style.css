@@ -1,0 +1,100 @@
+@font-face {
+  font-family: Wisdom;
+  src: url("serif.woff");
+  font-weight: 600;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #233f35;
+  background: url("bamboo.webp") left top / min(29vw, 54vh) auto no-repeat,
+              url("lake.webp") center bottom / 100% min(85vh, 55vw) no-repeat #fcf9ef;
+  font: 600 1.2rem Wisdom, "Songti TC", "Microsoft JhengHei", serif;
+}
+main {
+  min-height: 100svh;
+  padding: clamp(40px, 12vh, 145px) 12px 14vh;
+  text-align: center;
+}
+h1, .date, .actions, button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 2.8rem);
+  letter-spacing: .14em;
+  color: #365743;
+}
+h1 span {
+  margin-left: .42em;
+  padding: .17em .12em;
+  font-size: .45em;
+  writing-mode: vertical-rl;
+  color: #fff9eb;
+  background: #af5239;
+  border: 3px double #fcf9ef;
+  border-radius: 6px;
+  transform: rotate(4deg);
+}
+.date {
+  color: #795236;
+  margin-top: 1.15rem;
+  gap: 1em;
+  font-size: clamp(1rem, 1.55vw, 1.3rem);
+}
+.date::before, .date::after {
+  content: "";
+  height: 1px;
+  width: 3em;
+  background: #c7a57a;
+}
+#quote {
+  white-space: pre-line;
+  font-size: clamp(1.55rem, min(3.55vw, 6vh), 3.6rem);
+  line-height: 1.8;
+  letter-spacing: .07em;
+  margin: 7vh auto 6vh;
+  max-width: 17em;
+  text-wrap: balance;
+}
+.actions { gap: 1em; flex-wrap: wrap; }
+button {
+  gap: .5em;
+  border-radius: 3em;
+  border: 1.5px solid #48684f;
+  font: inherit;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  padding: .68em 1.45em;
+  background: #fffdf4ed;
+  color: #355641;
+  cursor: pointer;
+}
+#next { background: #41644d; color: white; }
+button:hover { filter: brightness(.92); }
+button:focus-visible { outline: 3px solid #aa542d; outline-offset: 4px; }
+svg { width: 1.12em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+#notice {
+  display: inline-block;
+  margin-top: 1em;
+  background: #fcf9efed;
+  border-radius: 1em;
+  padding: 0 .7em;
+}
+@media (max-aspect-ratio: 1/1) {
+  body { background-size: 39vw auto, 100% 42vh; }
+  main { padding-top: 16vh; padding-bottom: 26vh; }
+  h1 { font-size: clamp(1.4rem, 7vw, 2.6rem); letter-spacing: .08em; }
+  #quote { font-size: clamp(1.45rem, 7vw, 3rem); letter-spacing: .025em; }
+  .actions { gap: .6em; }
+  button { padding: .75em .86em; }
+}
+@media (max-height: 580px) {
+  main { padding-top: 6vh; }
+  #quote { margin: 4vh auto; }
+  body { background-size: 20vw auto, 100% 40vh; }
+}
+@media (max-aspect-ratio: 3/5) and (min-height: 581px) {
+  body { background-image: url("bamboo.webp"), url("portrait.webp"); }
+}
