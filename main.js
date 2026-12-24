@@ -84,19 +84,15 @@ byId('copy').onclick = async () => {
 };
 
 topic.add(new Option('全部主題', ''));
-showQuote();
-quote.textContent = '載入中…';
-fetch('wisdom.json', {cache: 'no-cache'})
-  .then(response => response.json())
-  .then(rows => {
-    if (!Array.isArray(rows) || !rows.every(row => typeof row.text === 'string' && Array.isArray(row.tags))) {
-      throw new Error('無效資料');
-    }
-    for (const tag of new Set(rows.flatMap(row => row.tags))) topic.add(new Option(tag, tag));
-    wisdom = rows;
-    reset();
-  })
-  .catch(() => { quote.textContent = '無法載入法語，請稍後重新整理'; });
+if (typeof publicWisdom !== 'undefined' && Array.isArray(publicWisdom) &&
+    publicWisdom.every(row => typeof row.text === 'string' && Array.isArray(row.tags))) {
+  wisdom = publicWisdom;
+  for (const tag of new Set(wisdom.flatMap(row => row.tags))) topic.add(new Option(tag, tag));
+  reset();
+} else {
+  showQuote();
+  quote.textContent = '無法載入法語，請稍後重新整理';
+}
 
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
