@@ -5,25 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>每日一則佛法智慧</title>
   <link rel="stylesheet" href="style.css">
-  <script defer src="wisdom.js"></script>
   <script defer src="main.js"></script>
 </head>
 <body>
   <main>
     <h1>每日一則佛法智慧<span aria-hidden="true">心安</span></h1>
     <div class="date"></div>
+    <div class="filters"><select id="topic" aria-label="主題"></select><input type="search" id="query" placeholder="搜尋法語或出處" aria-label="關鍵字"><select id="size" aria-label="字體大小"><option value="small">小字</option><option value="normal" selected>標準字</option><option value="large">大字</option></select></div>
+    <div id="results"></div>
     <p id="quote" aria-live="polite"></p>
+    <div id="source"></div>
+    <div id="tags"></div>
     <div class="actions">
+      <button id="today">回到今日</button>
       <button id="next">
         下一則法語
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
       </button>
+      <button id="random">隨機抽一則</button>
       <button id="copy">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>
         複製法語
       </button>
     </div>
+    <button id="card">製作圖卡</button>
     <div id="notice" role="status"></div>
   </main>
+  <dialog aria-label="製作圖卡">
+    <form method="dialog"><button>關閉</button></form>
+    <canvas></canvas>
+    <div class="filters">
+      <select id="theme" aria-label="畫風"><option>水彩・遠山</option><option>手繪・銀杏</option><option>粉彩・春野</option><option>禪風・竹林</option><option>色鉛筆・森林</option><option>彩墨・秋湖</option></select>
+      <select id="ratio" aria-label="圖卡尺寸"><option>正方形 1:1</option><option>直式 9:16</option><option>橫式 16:9</option></select>
+    </div>
+    <button id="save">下載 PNG</button><div id="error" role="alert"></div>
+  </dialog>
 </body>
 </html>

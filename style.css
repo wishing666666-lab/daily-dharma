@@ -98,3 +98,35 @@ svg { width: 1.12em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke
 @media (max-aspect-ratio: 3/5) and (min-height: 581px) {
   body { background-image: url("bamboo.webp"), url("portrait.webp"); }
 }
+main { padding-top: clamp(32px, 7vh, 100px); overflow-wrap: anywhere; }
+.filters { display: flex; justify-content: center; gap: .55rem; margin: 1.6rem auto .8rem; }
+select, input {
+  min-width: 0;
+  border: 1px solid #c9c6ad;
+  border-radius: 2em;
+  font: 1rem "Microsoft JhengHei", sans-serif;
+  color: #355641;
+  background: #fffdf4ed;
+  padding: .6em;
+}
+input { width: min(15rem, 36vw); }
+#quote { margin: 4vh auto 2vh; }
+#quote.small { font-size: clamp(1.2rem, 4vw, 2rem); }
+#quote.large { font-size: clamp(2rem, 9vw, 4.5rem); }
+#tags, #results, #source { color: #735236; font-size: 1rem; line-height: 1.9; }
+#tags, #source, #quote { text-shadow: 0 0 6px #fffdf4, 0 0 14px #fffdf4; }
+.actions { margin-top: 3vh; gap: .6rem; }
+button { font-size: 1.05rem; padding: .6em 1em; }
+#card, #save { margin: .75rem auto 0; background: #895336; border-color: #895336; color: white; }
+button:disabled { opacity: .45; cursor: default; }
+dialog { border: none; border-radius: 1rem; color: inherit; background: #fcf9ef; }
+dialog::backdrop { background: #14291eb3; }
+dialog form button { margin: 0 0 .6rem auto; }
+canvas { display: block; max-height: 55vh; max-width: 82vw; margin: auto; }
+@media (max-width: 520px) {
+  .filters { gap: .22rem; }
+  input, select { padding: .5em .2em; }
+  .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 22rem; margin-inline: auto; }
+  button { padding: .62em .4em; }
+  main { padding-top: 12vh; }
+}
