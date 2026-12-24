@@ -1,14 +1,5 @@
 const quote = document.querySelector('#quote');
 const notice = document.querySelector('#notice');
-const today = new Date();
-const year = today.getFullYear();
-const month = today.getMonth();
-const day = today.getDate();
-const weekday = '日一二三四五六'[today.getDay()];
-document.querySelector('.date').textContent =
-  `${year} 年 ${month + 1} 月 ${day} 日　星期${weekday}`;
-
-// 用當地日曆日期計算天數，避免夏令時間影響。
 const byId = id => document.getElementById(id);
 const topic = byId('topic');
 const query = byId('query');
@@ -43,6 +34,15 @@ function filter() {
 }
 
 function reset() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = today.getMonth();
+  const day = today.getDate();
+  const weekday = '日一二三四五六'[today.getDay()];
+  document.querySelector('.date').textContent =
+    `${year} 年 ${month + 1} 月 ${day} 日　星期${weekday}`;
+  
+  // 用當地日曆日期計算天數，避免夏令時間影響。
   topic.value = query.value = '';
   matches = wisdom;
   index = wisdom.length ? Date.UTC(year, month, day) / 86400000 % wisdom.length : 0;
