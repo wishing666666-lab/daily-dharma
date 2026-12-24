@@ -1,3 +1,4 @@
+@font-face { font-family: Traditional; src: url("tc.woff2"); font-display: swap; }
 @font-face { font-family: Interface; src: url("ui.woff2"); }
 @font-face {
   font-family: Wisdom;
@@ -10,7 +11,7 @@ body {
   color: #233f35;
   background: url("bamboo.webp") left top / min(29vw, 54vh) auto no-repeat,
               url("lake.webp") center bottom / 100% min(85vh, 55vw) no-repeat #fcf9ef;
-  font: 600 1.2rem Wisdom, Interface, "Songti TC", "Microsoft JhengHei", serif;
+  font: 600 1.2rem Wisdom, Interface, Traditional, "Songti TC", "Microsoft JhengHei", serif;
 }
 main {
   min-height: 100svh;
@@ -105,7 +106,7 @@ select, input {
   min-width: 0;
   border: 1px solid #c9c6ad;
   border-radius: 2em;
-  font: 1rem Interface, "Microsoft JhengHei", sans-serif;
+  font: 1rem Interface, Traditional, "Microsoft JhengHei", sans-serif;
   color: #355641;
   background: #fffdf4ed;
   padding: .6em;
@@ -131,3 +132,11 @@ canvas { display: block; max-height: 55vh; max-width: 82vw; margin: auto; }
   button { padding: .62em .4em; }
   main { padding-top: 12vh; }
 }
+#quote.long {
+  background: #fffdf4db;
+  padding: .6em;
+  border-radius: .5em;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+}
+#quote.long.small { font-size: 1.15rem; }
+#quote.long.large { font-size: clamp(1.7rem, 5vw, 3rem); }

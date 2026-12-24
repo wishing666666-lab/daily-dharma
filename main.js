@@ -15,6 +15,7 @@ function attribution(row) {
 function showQuote() {
   const row = matches[index];
   notice.textContent = '';
+  quote.classList.toggle("long", (row?.text.length || 0) > 40);
   quote.textContent = row ? row.text.replace('，', '，\n') : '找不到法語，請換個關鍵字或主題';
   byId('source').textContent = row ? attribution(row) : '';
   byId('tags').textContent = row ? [...row.tags, row.kind].filter(Boolean).join('　') : '';
@@ -62,7 +63,8 @@ byId('random').onclick = () => {
   showQuote();
 };
 size.onchange = () => {
-  quote.className = size.value;
+  quote.classList.remove('normal', 'small', 'large');
+  quote.classList.add(size.value);
   try { localStorage.setItem('dharma-size', size.value); } catch {}
 };
 try { size.value = localStorage.getItem('dharma-size') || 'normal'; } catch {}
@@ -102,7 +104,7 @@ const save = byId('save');
 let revision = 0;
 
 function wrap(text, pixels) {
-  ctx.font = '600 ' + pixels + 'px Wisdom, "Songti TC", serif';
+  ctx.font = '600 ' + pixels + 'px Wisdom, Interface, Traditional, "Songti TC", serif';
   const lines = [];
   for (const paragraph of text.split('\n')) {
     let line = '';
@@ -142,7 +144,7 @@ function paintCard(image, row) {
     if (block > height * .54) continue;
     let y = center - block / 2;
     for (const [group, size, color] of [[lines, font, '#223e35'], [credits, small, '#71462b']]) {
-      ctx.font = '600 ' + size + 'px Wisdom, "Songti TC", serif';
+      ctx.font = '600 ' + size + 'px Wisdom, Interface, Traditional, "Songti TC", serif';
       ctx.fillStyle = color;
       for (const line of group) {
         ctx.fillText(line, width / 2, y + size * .8, width * .9);
@@ -161,7 +163,7 @@ async function preview() {
   const image = new Image();
   image.src = 'scene' + theme.selectedIndex + '.webp';
   try {
-    await Promise.all([image.decode(), document.fonts.ready]);
+    await Promise.all([image.decode(), document.fonts.load('600 80px Wisdom, Interface, Traditional', matches[index].text + attribution(matches[index]))]);
     if (current !== revision) return;
     paintCard(image, matches[index]);
     save.disabled = false;
