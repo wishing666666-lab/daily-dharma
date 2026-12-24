@@ -42,7 +42,7 @@ function reset() {
   const weekday = '日一二三四五六'[today.getDay()];
   document.querySelector('.date').textContent =
     `${year} 年 ${month + 1} 月 ${day} 日　星期${weekday}`;
-  
+
   // 用當地日曆日期計算天數，避免夏令時間影響。
   topic.value = query.value = '';
   matches = wisdom;
