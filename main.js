@@ -163,7 +163,10 @@ async function preview() {
   const image = new Image();
   image.src = 'scene' + theme.selectedIndex + '.webp';
   try {
-    await Promise.all([image.decode(), document.fonts.load('600 80px Wisdom, Interface, Traditional', matches[index].text + attribution(matches[index]))]);
+    // The visible quote and attribution use the same font stack as the canvas.
+    // Wait for their layout without fetching unused fallback fonts.
+    await image.decode();
+    await document.fonts.ready;
     if (current !== revision) return;
     paintCard(image, matches[index]);
     save.disabled = false;
